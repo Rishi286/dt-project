@@ -1,8 +1,4 @@
-"""
-Digital Twin Controller
-Maintains a virtual model of cloud and edge resource states.
-Makes allocation decisions based on current state snapshot.
-"""
+
 
 import numpy as np
 from dataclasses import dataclass, field
