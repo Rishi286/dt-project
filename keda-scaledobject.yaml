@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker-scaledobject
+  namespace: default
+  # For repeatable experiments the replica count is pinned with:
+  # annotations:
+  #   autoscaling.keda.sh/paused-replicas: "4"
+spec:
+  scaleTargetRef:
+    name: dt-worker
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  triggers:
+  - type: redis
+    metadata:
+      address: redis-service.default.svc.cluster.local:6379
+      listName: task_queue
+      listLength: "5"

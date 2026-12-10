@@ -10,7 +10,7 @@ from dt_controller.adaptive_dt_controller import AdaptiveDTController, Task
 REDIS_HOST = "localhost"
 CLOUD_CPU = 100.0
 EDGE_CPU = 20.0
-DEADLINE = 150.0
+DEADLINE = 300.0
 N_TASKS = 2000
 
 r = redis.Redis(host=REDIS_HOST, port=6379, decode_responses=True)
@@ -18,7 +18,7 @@ r.delete("cloud_queue", "edge_queue", "results", "worker_results")
 
 print("Loading Alibaba trace...", flush=True)
 df = pd.read_csv("batch_task.csv", header=None)
-df.columns = ["task_name","instance_num","job_name","task_type","status","start_time","end_time","plan_cpu","plan_mem"]
+df.columns = ["job_id","task_id","inst_num","task_type","start_time","status","end_time","plan_cpu"]
 df = df[df["status"] == "Terminated"].head(N_TASKS).reset_index(drop=True)
 print(f"Loaded {len(df)} tasks", flush=True)
 
@@ -49,7 +49,7 @@ for i, row in df.iterrows():
         arrival_time=now
     )
 
-    decision = controller.allocate(task, now)
+    pending["cloud"] = r.llen("cloud_queue"); pending["edge"] = r.llen("edge_queue"); decision = controller.allocate(task, now)
 
     if decision == "reject":
         stats["rejected"] += 1

@@ -10,13 +10,13 @@ from dt_controller.adaptive_dt_controller import AdaptiveDTController
 from baselines.baselines import ThresholdAllocator, GreedyBestFitAllocator, EWMAAllocator
 from alibaba_loader import load_alibaba_tasks
 
-SEEDS        = [42, 7, 13]
+SEEDS        = [42, 7, 13, 99, 2025]
 REGIMES      = ["steady", "diurnal", "bursty"]
-ALLOCATORS   = ["DT", "AdaptiveDT", "Threshold", "Greedy", "EWMA"]
-SIM_DURATION = 600.0
+ALLOCATORS   = ["DT", "AdaptiveDT", "Threshold", "Greedy"]
+SIM_DURATION = 3600.0
 CLOUD_CORES  = 100
 EDGE_CORES   = 20
-N_TASKS      = 1000
+N_TASKS      = 5000
 
 TRACE_PATH   = "data/alibaba/batch_task.csv"
 
@@ -141,3 +141,7 @@ with open("results/summary_adaptive.csv", "w", newline="") as f:
     w.writerows(rows)
 
 print("\nDone -- results/summary_adaptive.csv")
+
+# Side-by-side comparison: table in the terminal, then a matplotlib chart window
+import show_comparison
+show_comparison.main()
